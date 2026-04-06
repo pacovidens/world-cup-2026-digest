@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World Cup 2026 · Daily Digest</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --green: #00b04f;
+    --red: #e4002b;
+    --gold: #ffd100;
+    --ink: #0a0e27;
+    --cream: #f5f1e8;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Inter', sans-serif;
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  body {
+    background:
+      radial-gradient(circle at 15% 20%, rgba(0,176,79,0.25) 0%, transparent 45%),
+      radial-gradient(circle at 85% 80%, rgba(228,0,43,0.25) 0%, transparent 45%),
+      radial-gradient(circle at 50% 50%, rgba(255,209,0,0.08) 0%, transparent 60%),
+      linear-gradient(135deg, #0a0e27 0%, #141b3d 100%);
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 2.5vh 3vw;
+    gap: 2vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 4px solid var(--gold);
+    padding-bottom: 1.5vh;
+  }
+
+  .brand { display: flex; align-items: center; gap: 1.5vw; }
+
+  .ball {
+    width: 5vh; height: 5vh; border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fff 0%, #fff 45%, #000 50%, #fff 55%);
+    box-shadow: 0 0 30px rgba(255,209,0,0.6);
+    animation: spin 8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .brand h1 {
+    font-family: 'Anton', sans-serif; font-size: 4.5vh;
+    letter-spacing: 0.05em; text-transform: uppercase;
+  }
+  .brand h1 span { color: var(--gold); }
+
+  .date-badge {
+    background: var(--gold); color: var(--ink);
+    padding: 1vh 2vw; font-family: 'Bebas Neue', sans-serif;
+    font-size: 3vh; letter-spacing: 0.08em;
+    transform: skewX(-8deg); box-shadow: 6px 6px 0 rgba(0,0,0,0.3);
+  }
+  .date-badge span { display: inline-block; transform: skewX(8deg); }
+
+  /* ── CAROUSEL ── */
+  main {
+    position: relative;
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: translateX(60px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    pointer-events: none;
+    padding: 2vh 4vw;
+  }
+
+  .slide.active {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+  }
+
+  .slide.exit {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+
+  .slide-inner {
+    width: 100%;
+    max-width: 85vw;
+    display: flex;
+    gap: 4vw;
+    align-items: center;
+  }
+
+  /* ── SLIDE CONTENT ── */
+  .slide-icon {
+    font-size: 12vh;
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 30px rgba(255,255,255,0.15));
+  }
+
+  .slide-text { flex: 1; }
+
+  .slide-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3vh; letter-spacing: 0.2em;
+    text-transform: uppercase; margin-bottom: 1.5vh;
+  }
+
+  .slide-headline {
+    font-family: 'Anton', sans-serif;
+    font-size: 8.5vh; line-height: 0.95;
+    text-transform: uppercase; letter-spacing: 0.01em;
+    margin-bottom: 2.5vh;
+  }
+
+  .slide-headline em {
+    font-style: normal; display: block;
+  }
+
+  .slide-body {
+    font-size: 2.8vh; line-height: 1.5;
+    color: rgba(245,241,232,0.88);
+    max-width: 55vw;
+  }
+
+  .slide-body strong { color: var(--cream); }
+
+  /* ── SLIDE ACCENT COLORS ── */
+  .slide[data-accent="red"] .slide-label { color: var(--red); }
+  .slide[data-accent="red"] .slide-headline em { color: var(--gold); }
+  .slide[data-accent="red"] .slide-inner {
+    background: linear-gradient(135deg, rgba(228,0,43,0.12) 0%, transparent 60%);
+    border-left: 6px solid var(--red);
+    padding: 4vh 4vw; border-radius: 1.5vh;
+  }
+
+  .slide[data-accent="green"] .slide-label { color: var(--green); }
+  .slide[data-accent="green"] .slide-headline em { color: var(--green); }
+  .slide[data-accent="green"] .slide-inner {
+    background: linear-gradient(135deg, rgba(0,176,79,0.12) 0%, transparent 60%);
+    border-left: 6px solid var(--green);
+    padding: 4vh 4vw; border-radius: 1.5vh;
+  }
+
+  .slide[data-accent="gold"] .slide-label { color: var(--gold); }
+  .slide[data-accent="gold"] .slide-headline em { color: var(--gold); }
+  .slide[data-accent="gold"] .slide-inner {
+    background: linear-gradient(135deg, rgba(255,209,0,0.10) 0%, transparent 60%);
+    border-left: 6px solid var(--gold);
+    padding: 4vh 4vw; border-radius: 1.5vh;
+  }
+
+  .slide[data-accent="blue"] .slide-label { color: #00a3e0; }
+  .slide[data-accent="blue"] .slide-headline em { color: #00a3e0; }
+  .slide[data-accent="blue"] .slide-inner {
+    background: linear-gradient(135deg, rgba(0,163,224,0.12) 0%, transparent 60%);
+    border-left: 6px solid #00a3e0;
+    padding: 4vh 4vw; border-radius: 1.5vh;
+  }
+
+  /* ── COUNTDOWN SPECIAL ── */
+  .slide[data-accent="countdown"] .slide-inner {
+    flex-direction: column; text-align: center;
+    background: linear-gradient(135deg, rgba(255,209,0,0.12) 0%, transparent 60%);
+    border-left: none; padding: 4vh 4vw; border-radius: 1.5vh;
+  }
+
+  .countdown-num {
+    font-family: 'Anton', sans-serif;
+    font-size: 28vh; line-height: 0.85;
+    color: var(--gold);
+    text-shadow: 0 0 60px rgba(255,209,0,0.4), 0 0 120px rgba(255,209,0,0.15);
+  }
+
+  .countdown-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5vh; letter-spacing: 0.3em; color: var(--cream);
+    margin-top: 1vh;
+  }
+
+  .countdown-sub {
+    font-size: 2.5vh; color: rgba(245,241,232,0.65);
+    margin-top: 1.5vh;
+  }
+
+  /* ── HOST FLAGS ── */
+  .host-flags {
+    display: flex; gap: 1.5vw; margin-top: 3vh;
+  }
+
+  .flag {
+    padding: 1.2vh 2.5vw; text-align: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5vh; letter-spacing: 0.12em;
+    border-radius: 0.6vh;
+  }
+
+  .flag-mex { background: linear-gradient(to bottom, #006847 33%, #fff 33% 66%, #ce1126 66%); color: var(--ink); }
+  .flag-usa { background: linear-gradient(to bottom, #b22234 50%, #fff 50%); color: var(--ink); text-shadow: 0 0 3px rgba(255,255,255,0.8); }
+  .flag-can { background: linear-gradient(to right, #ff0000 25%, #fff 25% 75%, #ff0000 75%); color: var(--ink); }
+
+  /* ── PROGRESS DOTS ── */
+  .progress {
+    position: absolute; bottom: 2vh; left: 50%;
+    transform: translateX(-50%);
+    display: flex; gap: 1.2vw; z-index: 10;
+  }
+
+  .dot {
+    width: 1.2vh; height: 1.2vh; border-radius: 50%;
+    background: rgba(245,241,232,0.25);
+    transition: all 0.4s ease;
+  }
+
+  .dot.active {
+    background: var(--gold);
+    box-shadow: 0 0 12px rgba(255,209,0,0.6);
+    transform: scale(1.4);
+  }
+
+  /* ── PROGRESS BAR inside dot ── */
+  .dot .fill {
+    width: 100%; height: 100%; border-radius: 50%;
+    background: var(--gold);
+    transform-origin: center;
+    transform: scale(0);
+    transition: none;
+  }
+
+  .dot.active .fill {
+    animation: dotFill 8s linear forwards;
+  }
+
+  @keyframes dotFill {
+    from { transform: scale(0); }
+    to { transform: scale(1); }
+  }
+
+  /* ── FOOTER TICKER ── */
+  footer {
+    background: var(--gold); color: var(--ink);
+    padding: 1.5vh 2vw; border-radius: 0.8vh;
+    display: flex; align-items: center; gap: 2vw;
+    overflow: hidden;
+  }
+
+  .live-dot {
+    width: 1.5vh; height: 1.5vh;
+    background: var(--red); border-radius: 50%;
+    animation: pulse 1.5s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+
+  .ticker-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5vh; letter-spacing: 0.15em; flex-shrink: 0;
+  }
+
+  .ticker-wrap { flex: 1; overflow: hidden; white-space: nowrap; }
+
+  .ticker {
+    display: inline-block; animation: ticker 45s linear infinite;
+    font-size: 2vh; font-weight: 600;
+  }
+  .ticker span { margin: 0 3vw; }
+  .ticker span::before { content: '\26BD '; color: var(--red); }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+</style>
+</head>
+<body>
+
+  <!-- HEADER (fixed) -->
+  <header>
+    <div class="brand">
+      <div class="ball"></div>
+      <h1>World Cup <span>2026</span> · Daily Digest</h1>
+    </div>
+    <div class="date-badge"><span>DOMINGO · 6 ABR 2026</span></div>
+  </header>
+
+  <!-- CAROUSEL -->
+  <main>
+
+    <!-- SLIDE 1: Top Story -->
+    <div class="slide active" data-accent="red">
+      <div class="slide-inner">
+        <div class="slide-icon">🇮🇹</div>
+        <div class="slide-text">
+          <div class="slide-label">Top Story</div>
+          <h2 class="slide-headline">Italia Queda Fuera<em>Por Tercera Vez Consecutiva</em></h2>
+          <p class="slide-body">
+            <strong>Italia</strong> perdió en penales ante <strong>Bosnia y Herzegovina</strong> en la final del playoff europeo. Los cuatro veces campeones se convierten en el primer ex-campeón en faltar a tres Mundiales seguidos — un golpe histórico para el calcio italiano.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 2: Pochettino -->
+    <div class="slide" data-accent="green">
+      <div class="slide-inner">
+        <div class="slide-icon">🏟️</div>
+        <div class="slide-text">
+          <div class="slide-label">Equipos & Jugadores</div>
+          <h2 class="slide-headline">Pochettino Arma<em>Campamento En Irvine</em></h2>
+          <p class="slide-body">
+            El <strong>USMNT</strong> concentrará a sus <strong>26 convocados</strong> en Championship Soccer Stadium (Great Park, Irvine CA) desde el <strong>7 de junio</strong>. Pochettino suena para volver a Premier League después del torneo — este verano definirá su carrera.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 3: Host Cities -->
+    <div class="slide" data-accent="gold">
+      <div class="slide-inner">
+        <div class="slide-icon">🌎</div>
+        <div class="slide-text">
+          <div class="slide-label">Sedes</div>
+          <h2 class="slide-headline">16 Ciudades<em>3 Países · 1 Mundial</em></h2>
+          <p class="slide-body">
+            <strong>11 en USA · 3 en México · 2 en Canadá.</strong><br>
+            Inauguración: México vs Sudáfrica en el Estadio Azteca (11 jun).<br>
+            Gran Final en MetLife Stadium, New Jersey (19 jul).
+          </p>
+          <div class="host-flags">
+            <div class="flag flag-mex">MÉXICO</div>
+            <div class="flag flag-usa">USA</div>
+            <div class="flag flag-can">CANADÁ</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 4: Countdown -->
+    <div class="slide" data-accent="countdown">
+      <div class="slide-inner">
+        <div class="countdown-num" id="countdown">67</div>
+        <div class="countdown-label">Días Para El Kickoff</div>
+        <div class="countdown-sub">México vs Sudáfrica · Estadio Azteca · 11 de Junio 2026</div>
+      </div>
+    </div>
+
+    <!-- SLIDE 5: Tickets -->
+    <div class="slide" data-accent="blue">
+      <div class="slide-inner">
+        <div class="slide-icon">🎟️</div>
+        <div class="slide-text">
+          <div class="slide-label">Boletos & Fan Experience</div>
+          <h2 class="slide-headline">Inventario<em>Se Agota Rápido</em></h2>
+          <p class="slide-body">
+            Con <strong>104 partidos</strong> en 3 países (vs 64 en ediciones anteriores), se recomienda asegurar viajes y hospedaje cuanto antes — la disponibilidad en las sedes principales se está agotando rápidamente.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Progress dots -->
+    <div class="progress">
+      <div class="dot active"><div class="fill"></div></div>
+      <div class="dot"><div class="fill"></div></div>
+      <div class="dot"><div class="fill"></div></div>
+      <div class="dot"><div class="fill"></div></div>
+      <div class="dot"><div class="fill"></div></div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER TICKER (fixed) -->
+  <footer>
+    <div class="live-dot"></div>
+    <div class="ticker-label">EN VIVO</div>
+    <div class="ticker-wrap">
+      <div class="ticker">
+        <span>11 JUN · MÉXICO vs SUDÁFRICA · ESTADIO AZTECA</span>
+        <span>12 JUN · USA vs PARAGUAY · SoFi STADIUM</span>
+        <span>ITALIA FUERA POR TERCERA VEZ CONSECUTIVA</span>
+        <span>48 EQUIPOS · 104 PARTIDOS · 16 CIUDADES</span>
+        <span>FINAL · 19 JUL · METLIFE STADIUM NJ</span>
+        <span>11 JUN · MÉXICO vs SUDÁFRICA · ESTADIO AZTECA</span>
+        <span>12 JUN · USA vs PARAGUAY · SoFi STADIUM</span>
+        <span>ITALIA FUERA POR TERCERA VEZ CONSECUTIVA</span>
+        <span>48 EQUIPOS · 104 PARTIDOS · 16 CIUDADES</span>
+        <span>FINAL · 19 JUL · METLIFE STADIUM NJ</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Carousel logic
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+    let current = 0;
+    const INTERVAL = 8000; // 8 seconds per slide
+
+    // Live countdown calculation
+    function updateCountdown() {
+      const kickoff = new Date('2026-06-11T00:00:00');
+      const now = new Date();
+      const diff = Math.ceil((kickoff - now) / (1000 * 60 * 60 * 24));
+      const el = document.getElementById('countdown');
+      if (el && diff > 0) el.textContent = diff;
+    }
+    updateCountdown();
+
+    function goToSlide(next) {
+      // Exit current
+      slides[current].classList.remove('active');
+      slides[current].classList.add('exit');
+      dots[current].classList.remove('active');
+
+      // After transition, remove exit class
+      setTimeout(() => {
+        slides[current].classList.remove('exit');
+        current = next;
+
+        // Enter next
+        slides[current].classList.add('active');
+        dots[current].classList.add('active');
+      }, 300);
+    }
+
+    setInterval(() => {
+      const next = (current + 1) % slides.length;
+      goToSlide(next);
+    }, INTERVAL);
+  </script>
+
+</body>
+</html>
